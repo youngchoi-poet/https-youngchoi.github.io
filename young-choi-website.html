@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Young Choi 강영자 — Poet & Writer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+KR:wght@300;400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #f5efe4;
+    --paper-dark: #ede4d3;
+    --crimson: #9b2335;
+    --maple: #c4440a;
+    --gold: #b8860b;
+    --muted: #7a6a55;
+    --light-muted: #c5b49a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: rgba(245, 239, 228, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--light-muted);
+  }
+
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-name span {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-left: 0.5rem;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+
+  .nav-links a:hover { color: var(--crimson); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-kicker {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--crimson);
+  }
+
+  .hero-korean {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(1.6rem, 3vw, 2.8rem);
+    font-weight: 300;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.55s forwards;
+  }
+
+  .hero-divider {
+    width: 4rem;
+    height: 1px;
+    background: var(--maple);
+    margin: 2.2rem 0;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 380px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.85s forwards;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .badge {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--light-muted);
+    padding: 0.35rem 0.85rem;
+    border-radius: 0;
+  }
+
+  /* ── HERO RIGHT — decorative ── */
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--paper-dark) 0%, #d9c9ae 50%, #c8b08a 100%);
+  }
+
+  .maple-leaf {
+    position: absolute;
+    font-size: 12rem;
+    opacity: 0.12;
+    color: var(--crimson);
+    line-height: 1;
+  }
+
+  .maple-leaf:nth-child(1) { top: 15%; right: 10%; transform: rotate(15deg); }
+  .maple-leaf:nth-child(2) { bottom: 20%; left: 5%; font-size: 7rem; opacity: 0.08; transform: rotate(-20deg); }
+  .maple-leaf:nth-child(3) { top: 50%; right: 30%; font-size: 4rem; opacity: 0.06; transform: rotate(45deg); }
+
+  .hero-quote {
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    text-align: center;
+    z-index: 2;
+  }
+
+  .hero-quote p {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--ink);
+    opacity: 0.5;
+    line-height: 1.8;
+  }
+
+  .hero-quote cite {
+    display: block;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.8rem;
+  }
+
+  /* ── SECTION SHARED ── */
+  section {
+    padding: 7rem 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 1.2rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 3rem;
+  }
+
+  /* ── BIO SECTION ── */
+  #bio {
+    background: var(--paper);
+    border-top: 1px solid var(--paper-dark);
+  }
+
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .bio-sidebar {
+    position: sticky;
+    top: 7rem;
+  }
+
+  .bio-sidebar .section-label { margin-bottom: 2rem; }
+
+  .bio-facts {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .bio-fact-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--light-muted);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .bio-fact-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+
+  .bio-body p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.22rem;
+    line-height: 1.85;
+    color: var(--ink);
+    margin-bottom: 1.6rem;
+  }
+
+  .bio-body p:first-child::first-letter {
+    font-size: 4rem;
+    font-weight: 600;
+    float: left;
+    line-height: 0.8;
+    margin-right: 0.15rem;
+    color: var(--crimson);
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .bio-highlight {
+    border-left: 3px solid var(--maple);
+    padding-left: 1.5rem;
+    margin: 2.5rem 0;
+  }
+
+  .bio-highlight p {
+    font-size: 1.35rem !important;
+    font-style: italic;
+    color: var(--muted) !important;
+  }
+
+  /* ── HONOURS STRIP ── */
+  .honours-strip {
+    background: var(--ink);
+    padding: 2rem 0;
+    overflow: hidden;
+  }
+
+  .honours-scroll {
+    display: flex;
+    gap: 3rem;
+    animation: scrollLeft 30s linear infinite;
+    white-space: nowrap;
+  }
+
+  .honours-scroll span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--light-muted);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+
+  .honours-scroll span::before {
+    content: '✦ ';
+    color: var(--maple);
+    font-style: normal;
+    font-size: 0.7rem;
+  }
+
+  @keyframes scrollLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── AWARDS ── */
+  #awards {
+    background: var(--paper-dark);
+  }
+
+  .awards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+
+  .award-card {
+    background: var(--paper);
+    border: 1px solid var(--light-muted);
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .award-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(26,18,8,0.12);
+  }
+
+  .award-year {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .award-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 0.6rem;
+  }
+
+  .award-pub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  /* ── PUBLICATIONS ── */
+  #publications { background: var(--paper); }
+
+  .pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pub-item {
+    display: grid;
+    grid-template-columns: 5rem 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--paper-dark);
+    transition: background 0.2s;
+  }
+
+  .pub-item:hover { background: var(--paper-dark); padding-left: 1rem; padding-right: 1rem; margin: 0 -1rem; }
+
+  .pub-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--light-muted);
+    line-height: 1;
+  }
+
+  .pub-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .pub-publisher {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .pub-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--light-muted);
+    padding: 0.3rem 0.7rem;
+    align-self: start;
+  }
+
+  /* ── PRESENTATIONS ── */
+  #presentations { background: var(--paper-dark); }
+
+  .pres-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .pres-card {
+    background: var(--paper);
+    padding: 2.5rem;
+    border-top: 3px solid var(--maple);
+    transition: box-shadow 0.3s;
+  }
+
+  .pres-card:hover { box-shadow: 0 8px 30px rgba(26,18,8,0.1); }
+
+  .pres-type {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 1rem;
+  }
+
+  .pres-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .pres-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .pres-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .pres-meta-item {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .pres-meta-item strong {
+    color: var(--ink);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+  }
+
+  .pres-fee {
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--paper-dark);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--crimson);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--ink);
+    padding: 6rem 0;
+    text-align: center;
+  }
+
+  #contact .section-label { color: var(--maple); }
+
+  #contact .section-title {
+    color: var(--paper);
+    margin-bottom: 1.2rem;
+  }
+
+  #contact p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--light-muted);
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-btn {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--paper);
+    border: 1px solid var(--maple);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .contact-btn:hover {
+    background: var(--maple);
+    color: var(--paper);
+  }
+
+  .contact-org {
+    margin-top: 2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #110e07;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  footer .footer-korean {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 0.85rem;
+    color: var(--light-muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 2rem 4rem; }
+    .hero-right { height: 40vw; }
+
+    .bio-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .bio-sidebar { position: static; }
+
+    .pres-grid { grid-template-columns: 1fr; }
+    .awards-grid { grid-template-columns: 1fr; }
+
+    .pub-item { grid-template-columns: 4rem 1fr; }
+    .pub-tag { display: none; }
+
+    .container { padding: 0 1.5rem; }
+    section { padding: 5rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-name">Young Choi <span>강영자</span></a>
+  <ul class="nav-links">
+    <li><a href="#bio">Bio</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#presentations">Presentations</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-kicker">Ottawa-based poet &amp; writer</p>
+    <h1 class="hero-title">Young<br><em>Choi</em></h1>
+    <p class="hero-korean">강영자</p>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">
+      Where the hanji grain meets the red maple —<br>
+      poetry across two worlds, two tongues.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">Poetry</span>
+      <span class="badge">Non-fiction</span>
+      <span class="badge">Historical Research</span>
+      <span class="badge">TWUC Member</span>
+      <span class="badge">Bilingual: KO / EN</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="maple-leaf">🍁</div>
+    <div class="maple-leaf">🍁</div>
+    <div class="maple-leaf">🍁</div>
+    <div class="hero-quote">
+      <p>꽃구경 가자</p>
+      <cite>Let's Go Flower Viewing</cite>
+    </div>
+  </div>
+</section>
+
+<!-- SCROLLING HONOURS -->
+<div class="honours-strip">
+  <div class="honours-scroll">
+    <span>2026 Bywords.ca Selected Poet</span>
+    <span>2026 Urban Legends CIPS National Qualifier</span>
+    <span>2025 Perched National Poetry Winner — "The Millstone of Time"</span>
+    <span>2021–22 World Korean Women's Foundation Recitation Grand Prize (2×)</span>
+    <span>2012 Simunhak Critic's Top 50 Writers</span>
+    <span>Munhak-ui Bom New Writer's Prize 2012</span>
+    <span>2026 Berlinale Documentary — Faraway Hometown</span>
+    <!-- duplicate for seamless loop -->
+    <span>2026 Bywords.ca Selected Poet</span>
+    <span>2026 Urban Legends CIPS National Qualifier</span>
+    <span>2025 Perched National Poetry Winner — "The Millstone of Time"</span>
+    <span>2021–22 World Korean Women's Foundation Recitation Grand Prize (2×)</span>
+    <span>2012 Simunhak Critic's Top 50 Writers</span>
+    <span>Munhak-ui Bom New Writer's Prize 2012</span>
+    <span>2026 Berlinale Documentary — Faraway Hometown</span>
+  </div>
+</div>
+
+<!-- BIO -->
+<section id="bio">
+  <div class="container">
+    <div class="bio-grid">
+      <div class="bio-sidebar">
+        <p class="section-label">About</p>
+        <ul class="bio-facts">
+          <li>
+            <span class="bio-fact-label">Location</span>
+            <span class="bio-fact-value">Ottawa, Ontario</span>
+          </li>
+          <li>
+            <span class="bio-fact-label">Languages</span>
+            <span class="bio-fact-value">Korean &amp; English</span>
+          </li>
+          <li>
+            <span class="bio-fact-label">Genres</span>
+            <span class="bio-fact-value">Poetry · Non-fiction<br>Historical Research · Journalism</span>
+          </li>
+          <li>
+            <span class="bio-fact-label">Member</span>
+            <span class="bio-fact-value">Writers' Union of Canada (TWUC)<br>Korean Canadian Writers' Association</span>
+          </li>
+          <li>
+            <span class="bio-fact-label">Current Role</span>
+            <span class="bio-fact-value">VP, Korea-Canada Cultural Arts Center</span>
+          </li>
+          <li>
+            <span class="bio-fact-label">Journalism</span>
+            <span class="bio-fact-value">The Dongponews<br>Korea Art News</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="bio-body">
+        <p>YoungJa Choi — pen name <strong>Young Choi / 강영자</strong> — is an Ottawa-based poet, historical researcher, and journalist whose work inhabits the space between two languages and two landscapes: the hanji-textured memory of Korea and the red maple country she calls home.</p>
+
+        <div class="bio-highlight">
+          <p>"Where the Korean hanji grain meets Ottawa's red maples — poetry as the act of belonging."</p>
+        </div>
+
+        <p>A full member of the Writers' Union of Canada (TWUC) and the Korean Canadian Writers' Association, she has served as President of the Korean Canadian Writers' Association and directed the Ottawa Korean Library Book Club. She is a former instructor at the Sejong Korean Language Institute, and currently serves as Vice President of the Korea-Canada Cultural Arts Center.</p>
+
+        <p>Her journalism reaches the Korean diaspora through <em>The Dongponews</em> and <em>Korea Art News</em>. In 2026 she served as lead researcher and co-screenwriter for <em>Faraway Hometown</em>, a documentary that premiered at the Berlinale, and as narrator for the 2025 musical <em>The Light on Choseon</em>.</p>
+
+        <p>Her poetry weaves ecological reverence, intergenerational memory, and transcultural identity — most vividly in the "꽃구경 가자 (Let's Go Flower Viewing)" series, which blends the textures of hanji paper with Ottawa's autumn landscapes into bilingual verse that crosses borders without erasing them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="container">
+    <p class="section-label">Recognition</p>
+    <h2 class="section-title">Awards &amp; Honours</h2>
+    <div class="awards-grid">
+      <div class="award-card">
+        <span class="award-year">2026</span>
+        <div class="award-name">Bywords.ca Selected Poet</div>
+        <div class="award-pub">February Issue</div>
+      </div>
+      <div class="award-card">
+        <span class="award-year">2026</span>
+        <div class="award-name">Urban Legends CIPS National Qualifier</div>
+        <div class="award-pub">Ottawa GCTC</div>
+      </div>
+      <div class="award-card">
+        <span class="award-year">2025</span>
+        <div class="award-name">Perched National Poetry Winner</div>
+        <div class="award-pub">Polar Bear Express Publishing — "The Millstone of Time"</div>
+      </div>
+      <div class="award-card">
+        <span class="award-year">2021–22</span>
+        <div class="award-name">World Korean Women's Foundation Recitation Grand Prize</div>
+        <div class="award-pub">Two-time recipient</div>
+      </div>
+      <div class="award-card">
+        <span class="award-year">2012</span>
+        <div class="award-name">Simunhak Critic's Top 50 Writers</div>
+        <div class="award-pub">Modern Poetry Magazine — "Rimbaud in Windshoes"</div>
+      </div>
+      <div class="award-card">
+        <span class="award-year">2012</span>
+        <div class="award-name">Munhak-ui Bom Grand Poetry Prize</div>
+        <div class="award-pub">Official Poetry Debut · Vol. 21</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="container">
+    <p class="section-label">Works</p>
+    <h2 class="section-title">Publications</h2>
+    <div class="pub-list">
+      <div class="pub-item">
+        <div class="pub-year">2025</div>
+        <div>
+          <div class="pub-title">Of Red Maples and Mugunghwa: Knots, Hanji Grain / Dancheong in Exile</div>
+          <div class="pub-publisher">Korean Canadian Writers' Association (KCWA) · ISBN 979-11-5711-562-4</div>
+        </div>
+        <span class="pub-tag">Poetry</span>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2024</div>
+        <div>
+          <div class="pub-title">Korean Canadian Literature 21 — Thunderbird / Echoes of the Korean Peninsula</div>
+          <div class="pub-publisher">Korean Canadian Writers' Association</div>
+        </div>
+        <span class="pub-tag">Anthology</span>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2021</div>
+        <div>
+          <div class="pub-title">Father! Let's Go Flower Viewing / To You Walking the Road / Sunflower's Prayer</div>
+          <div class="pub-publisher">Hansol Literature · ISBN 979-1-18953-796-8</div>
+        </div>
+        <span class="pub-tag">Poetry</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESENTATIONS -->
+<section id="presentations">
+  <div class="container">
+    <p class="section-label">Speaking &amp; Teaching</p>
+    <h2 class="section-title">Presentations &amp; Workshops</h2>
+    <div class="pres-grid">
+
+      <div class="pres-card">
+        <p class="pres-type">Public Presentation</p>
+        <h3 class="pres-title">Korean-Canadian Diaspora Poetry &amp; Recitation</h3>
+        <p class="pres-desc">Interactive bilingual poetry reading blending Korean hanji imagery with Ottawa's red maple landscapes. Explores ecological reverence, intergenerational memory, and transcultural identity through the "Let's Go Flower Viewing" series.</p>
+        <div class="pres-meta">
+          <div class="pres-meta-item"><strong>Audience:</strong> Adults, teens 13+, Korean diaspora, multicultural groups</div>
+          <div class="pres-meta-item"><strong>Length:</strong> 45–60 minutes · Zoom-friendly</div>
+          <div class="pres-meta-item"><strong>Size:</strong> 10–50 people</div>
+        </div>
+        <div class="pres-fee">$200–500 CAD · negotiable for community/non-profit</div>
+      </div>
+
+      <div class="pres-card">
+        <p class="pres-type">Workshop</p>
+        <h3 class="pres-title">Bilingual Poetry Writing Workshop</h3>
+        <p class="pres-desc">Hands-on bilingual workshop exploring Korean-Canadian identity through poetry. Participants create work blending hanji imagery, red maple landscapes, and personal migration stories. Includes peer sharing, revision techniques, and materials.</p>
+        <div class="pres-meta">
+          <div class="pres-meta-item"><strong>Audience:</strong> Adults, teens 15+, emerging writers, multicultural groups</div>
+          <div class="pres-meta-item"><strong>Length:</strong> 90–120 minutes · Zoom adaptable</div>
+          <div class="pres-meta-item"><strong>Size:</strong> 8–20 people</div>
+        </div>
+        <div class="pres-fee">$300–600 CAD · sliding scale for community groups</div>
+      </div>
+
+      <div class="pres-card">
+        <p class="pres-type">School Presentation</p>
+        <h3 class="pres-title">꽃구경 가자 — Let's Go Flower Viewing</h3>
+        <p class="pres-desc">Bilingual poetry reading and interactive workshop exploring Korean-Canadian diaspora identity. Students write their own migration and memory poems. Materials provided. Proven success with KOWIN Ottawa youth programs.</p>
+        <div class="pres-meta">
+          <div class="pres-meta-item"><strong>Audience:</strong> Grades 7–12, ESL students, multicultural classrooms</div>
+          <div class="pres-meta-item"><strong>Length:</strong> 45–60 minutes · Zoom option</div>
+          <div class="pres-meta-item"><strong>Size:</strong> 15–40 students</div>
+        </div>
+        <div class="pres-fee">$300–500 CAD</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title">Book a Reading or Workshop</h2>
+    <p>For speaking engagements, school visits, and workshop inquiries</p>
+    <a href="mailto:youngchoi@twuc.ca" class="contact-btn">Contact via TWUC</a>
+    <p class="contact-org">c/o The Writers' Union of Canada · Ottawa, Ontario</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Young Choi 강영자 · All rights reserved</p>
+  <p class="footer-korean">시인 · 역사연구가 · 저널리스트</p>
+  <p>Member: TWUC · KCWA</p>
+</footer>
+
+</body>
+</html>
